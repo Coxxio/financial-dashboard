@@ -40,6 +40,28 @@ export function CategoryBreakdownChart() {
       <div className="bg-[--bg-card] rounded-xl shadow-card border border-[--border] p-5">
         <div className="flex items-center justify-between mb-4">
           <h3 className="text-base font-display font-bold text-[--text-primary]">Por Categoría</h3>
+                    <div className="flex h-7 rounded-md bg-[--bg] border border-[--border] overflow-hidden">
+            <button
+              onClick={() => setFilterType('expense')}
+              className={`px-2.5 text-xs font-medium transition-colors ${
+                filterType === 'expense'
+                  ? 'bg-[--red] text-white'
+                  : 'text-[--text-secondary]'
+              }`}
+            >
+              Gastos
+            </button>
+            <button
+              onClick={() => setFilterType('income')}
+              className={`px-2.5 text-xs font-medium transition-colors ${
+                filterType === 'income'
+                  ? 'bg-[--accent] text-white'
+                  : 'text-[--text-secondary]'
+              }`}
+            >
+              Ingresos
+            </button>
+          </div>
           <ChartCustomizer chartKey="categoryBreakdown" />
         </div>
         <div className="h-[300px] flex items-center justify-center text-sm text-[--text-muted]">

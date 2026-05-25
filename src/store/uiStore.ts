@@ -24,7 +24,7 @@ interface UIActions {
 
 const ALL_CATEGORIES: Category[] = [
   'Hogar', 'Alimentos', 'Alimentos', 'Entretenimiento',
-  'Salud', 'Compras', 'Educacion', 'Utilidades', 'Ahorros', 'Otros',
+  'Salud', 'Compras', 'Educacion', 'Utilidades', 'Ahorros', 'Otros', 'Salario',
 ];
 
 export const useUIStore = create<UIState & UIActions>((set) => ({
