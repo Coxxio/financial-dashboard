@@ -11,6 +11,7 @@ interface UIState {
   dateRange: DateRange;
   selectedCategories: Category[];
   showSettings: boolean;
+  categoriesOpen: boolean;
 }
 
 interface UIActions {
@@ -20,6 +21,7 @@ interface UIActions {
   setSelectedCategories: (categories: Category[]) => void;
   toggleSettings: () => void;
   toggleTheme: () => void;
+  toggleCategoriesOpen: () => void;
 }
 
 const ALL_CATEGORIES: Category[] = [
@@ -41,6 +43,7 @@ export const useUIStore = create<UIState & UIActions>((set) => ({
   dateRange: '12m',
   selectedCategories: ALL_CATEGORIES,
   showSettings: false,
+  categoriesOpen: false,
 
   toggleChart: (key) =>
     set((s) => ({ visibleCharts: { ...s.visibleCharts, [key]: !s.visibleCharts[key] } })),
@@ -58,4 +61,6 @@ export const useUIStore = create<UIState & UIActions>((set) => ({
     document.documentElement.classList.toggle('dark');
     set({});
   },
+
+  toggleCategoriesOpen: () => set((s) => ({ categoriesOpen: !s.categoriesOpen })),
 }));

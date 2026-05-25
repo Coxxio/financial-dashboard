@@ -62,9 +62,9 @@ export function SummaryCards() {
           className="bg-[--bg-card] rounded-xl p-5 shadow-card border border-[--border]"
         >
           <div className="flex items-center justify-between mb-2">
-            <span className="text-sm font-medium text-[--text-secondary]">{card.label}</span>
+            <span className="text-lg text-[--text-secondary]">{card.label}</span>
             <div className={`w-8 h-8 rounded-lg ${card.bg} flex items-center justify-center`}>
-              <span className={`text-sm font-bold ${card.color}`}>
+              <span className={`text-xl font-bold ${card.color}`}>
                 {card.label === 'Ingresos' ? '↑' : card.label === 'Gastos' ? '↓' : '='}
               </span>
             </div>

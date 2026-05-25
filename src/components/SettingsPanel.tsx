@@ -35,6 +35,8 @@ export function SettingsPanel() {
   const setChartType = useUIStore((s) => s.setChartType);
   const setSelectedCategories = useUIStore((s) => s.setSelectedCategories);
   const toggleSettings = useUIStore((s) => s.toggleSettings);
+  const categoriesOpen = useUIStore((s) => s.categoriesOpen);
+  const toggleCategoriesOpen = useUIStore((s) => s.toggleCategoriesOpen);
 
   const charts: { key: ChartKey; name: string }[] = [
     { key: 'incomeExpense', name: 'Ingresos vs Gastos' },
@@ -123,12 +125,18 @@ export function SettingsPanel() {
           </section>
 
           <section>
-            <h3 className="text-sm font-semibold text-[--text-primary] mb-3">Categorías</h3>
-            <div className="space-y-1.5">
-              {ALL_CATEGORIES.map((cat) => {
-                const active = selectedCategories.includes(cat);
-                return (
-                  <label
+            <button onClick={toggleCategoriesOpen} className="flex items-center justify-between w-full">
+              <h3 className="text-sm font-semibold text-[--text-primary] mb-3">Categorías</h3>
+              <svg className="w-4 h-4 text-[--text-primary]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            {categoriesOpen && (
+              <div className="space-y-1.5">
+                {ALL_CATEGORIES.map((cat) => {
+                  const active = selectedCategories.includes(cat);
+                  return (
+                    <label
                     key={cat}
                     className="flex items-center gap-3 p-2 rounded-lg hover:bg-[--bg-hover] cursor-pointer transition-colors"
                   >
@@ -147,6 +155,7 @@ export function SettingsPanel() {
                 );
               })}
             </div>
+            )}
           </section>
         </div>
       </div>

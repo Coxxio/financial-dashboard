@@ -37,8 +37,7 @@ export function CategoryBreakdownChart() {
 
   if (data.length === 0) {
     return (
-      <div className="bg-[--bg-card] rounded-xl shadow-card border border-[--border] p-5">
-        <div className="flex items-center justify-between mb-4">
+      <div className="bg-[--bg-card] rounded-xl shadow-card border border-[--border] p-5">        <div className="flex items-center justify-between mb-4 max-[380px]:flex-col max-[380px]:items-start max-[380px]:gap-2">
           <h3 className="text-base font-display font-bold text-[--text-primary]">Por Categoría</h3>
                     <div className="flex h-7 rounded-md bg-[--bg] border border-[--border] overflow-hidden">
             <button
@@ -110,9 +109,12 @@ export function CategoryBreakdownChart() {
               cy="50%"
               innerRadius={60}
               outerRadius={100}
-              paddingAngle={3}
+              paddingAngle={5}
               dataKey="value"
               nameKey="name"
+              label
+              labelLine={true}
+              cornerRadius="5%"
             >
               {data.map((entry, i) => (
                 <Cell key={i} fill={entry.color} />
