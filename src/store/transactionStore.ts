@@ -27,7 +27,7 @@ interface TransactionActions {
 
 export const useTransactionStore = create<TransactionState & TransactionActions>((set) => ({
   transactions: [...seedTransactions],
-  filterMonth: getMonthKey(new Date().toISOString().slice(0, 10)),
+  filterMonth: "",
 
   addTransaction: (txn) =>
     set((s) => ({ transactions: [{ id: generateId(), ...txn }, ...s.transactions] })),
